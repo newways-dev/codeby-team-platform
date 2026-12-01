@@ -19,8 +19,8 @@ export const Progress = () => {
           height={92}
         />
         <div className={styles.info}>
-          <span>Никнейм</span>
-          <p>0 дней с Codeby.Games</p>
+          <span>night_owl</span>
+          <p>128 дней с Codeby.Games</p>
         </div>
       </div>
       <div className={styles.data}>

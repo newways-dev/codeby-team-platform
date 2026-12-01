@@ -1,6 +1,7 @@
 import { withLayout } from '@/layout/Layout'
 import styles from '../../../styles/Tasks.module.scss'
 import { categories } from '@/helpers/categories'
+import { tasks } from '@/helpers/demo'
 import { CategoryCard } from '@/page-components/Categories/CategoryCard'
 import { TaskCard } from '@/page-components'
 import Link from 'next/link'
@@ -22,8 +23,8 @@ const Tasks = () => {
           <TaskCard
             type='user'
             status='easy'
-            title='Безопасный калькулятор'
-            desc='Я вроде пофиксил уязвимости, что были в прошлой версии калькулятора...'
+            title={tasks[0].title}
+            desc={tasks[0].desc}
             check={true}
           />
         </Link>
@@ -31,8 +32,8 @@ const Tasks = () => {
           <TaskCard
             type='user'
             status='medium'
-            title='Безопасный калькулятор'
-            desc='Я вроде пофиксил уязвимости, что были в прошлой версии калькулятора...'
+            title={tasks[1].title}
+            desc={tasks[1].desc}
             check={false}
           />
         </Link>
@@ -40,8 +41,8 @@ const Tasks = () => {
           <TaskCard
             type='user'
             status='hard'
-            title='Безопасный калькулятор'
-            desc='Я вроде пофиксил уязвимости, что были в прошлой версии калькулятора...'
+            title={tasks[2].title}
+            desc={tasks[2].desc}
             check={false}
           />
         </Link>

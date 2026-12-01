@@ -2,9 +2,10 @@
   background-color: var(--background);
   border-radius: 14px;
   padding: 20px;
+  min-width: 0;
 
   @media screen and (max-width: 450px) {
-    max-width: 98%;
+    padding: 16px;
   }
 
   .title {
@@ -12,20 +13,25 @@
     font-weight: 700;
     font-size: 18px;
     line-height: 23px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
 
   .desc {
-    margin-top: -14px;
-    margin-bottom: 22px;
+    margin-top: -12px;
+    margin-bottom: 18px;
     font-weight: 400;
     font-size: 14px;
     line-height: 18px;
     color: var(--gray);
   }
 
+  // a card without a title or a description takes no space for them
+  .title:empty,
+  .desc:empty {
+    display: none;
+  }
+
   .content {
     width: 100%;
-    height: 100%;
   }
 }

@@ -1,41 +1,37 @@
 .tasks {
   .taskCards {
-    margin-top: 22px;
-    display: flex;
-    align-items: flex-start;
-    flex-wrap: wrap;
-    gap: 26px;
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 20px;
+
+    > a > div {
+      height: 100%;
+    }
   }
 }
 
 .task {
   .cards {
-    margin-top: 22px;
+    margin-top: 24px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-template-areas: 'desc desc addition';
-    gap: 26px;
+    align-items: start;
+    gap: 24px;
 
     @media screen and (max-width: 1200px) {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'desc' 'addition';
+      gap: 14px;
     }
 
     .desc {
       grid-area: desc;
-      height: 380px;
-
-      @media screen and (max-width: 450px) {
-        height: 420px;
-      }
     }
+
     .addition {
       grid-area: addition;
-
-      @media screen and (max-width: 1200px) {
-        width: 100%;
-      }
     }
   }
 }

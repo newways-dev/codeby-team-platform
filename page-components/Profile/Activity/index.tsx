@@ -6,7 +6,7 @@ import { useState } from 'react'
 
 export const Activity = () => {
   const years = ['2020', '2022', '2023']
-  const [active, setActive] = useState<string>(years[0])
+  const [active, setActive] = useState<string>(years[2])
 
   return (
     <div className={clsx(styles.activity)}>

@@ -6,10 +6,10 @@ import styles from '../../../styles/Tasks.module.scss'
 
 const Task = () => {
   const task = categories[0]
-  const files = ['File 1', 'File 2', 'File 3']
+  const files = ['calculator.zip', 'server.log', 'notes.txt']
   const help = [
-    'Вы не любите кошек? Да вы просто не умеете их готовить!',
-    'Вы любите кошек? Да вы просто умеете их готовить!',
+    'Посмотрите, как сервер обрабатывает введённое выражение.',
+    'Не все опасные функции отключены так надёжно, как кажется.',
   ]
 
   return (

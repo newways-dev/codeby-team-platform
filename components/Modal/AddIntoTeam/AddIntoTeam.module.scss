@@ -1,13 +1,7 @@
 .addIntoTeam {
-  width: 40%;
+  width: 100%;
+  max-width: 520px;
 
-  @media screen and (max-width: 1366px) {
-    width: 60%;
-  }
-
-  @media screen and (max-width: 720px) {
-    width: 95%;
-  }
 
   .wrapper {
     padding-top: 2px;

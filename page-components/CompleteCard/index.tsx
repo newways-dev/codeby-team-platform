@@ -8,13 +8,19 @@ export interface CompleteCardProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {
   title: string
   date: string
+  value: number
 }
 
-export const CompleteCard = ({ className, title, date }: CompleteCardProps) => {
+export const CompleteCard = ({
+  className,
+  title,
+  date,
+  value,
+}: CompleteCardProps) => {
   return (
     <div className={clsx(styles.completeCard, className)}>
       <div className={styles.left}>
-        <Chart value={90} />
+        <Chart value={value} />
         <div className={styles.info}>
           <p className={styles.title}>{title}</p>
           <p className={styles.date}>{date}</p>

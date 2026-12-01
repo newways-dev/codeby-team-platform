@@ -1,57 +1,36 @@
 .adminInfo {
   display: grid;
-  gap: 26px;
+  gap: 24px;
 
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-template-rows: 318px 318px 318px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-template-areas:
     'tasks tasksChart tasksChart'
     'points pointsChart pointsChart'
-    'amount . .';
+    'amount amount amount';
 
   @media screen and (max-width: 1200px) {
-    grid-template-columns: auto;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
     grid-template-areas: 'tasks' 'points' 'amount' 'tasksChart' 'pointsChart';
   }
 
   .tasks {
     grid-area: tasks;
-    margin-bottom: 10px;
 
     .done {
-      margin-top: 22px;
+      margin-top: 14px;
     }
   }
 
   .tasksChart {
     grid-area: tasksChart;
-
-    .container {
-      display: flex;
-      align-items: center;
-      margin-top: -20px;
-
-      @media screen and (max-width: 500px) {
-        flex-direction: column;
-        justify-content: center;
-        margin-top: -50px;
-      }
-
-      .tags {
-        max-width: 450px;
-        display: flex;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 12px;
-      }
-    }
   }
 
   .points {
     grid-area: points;
 
     .totalPoints {
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
   }
 
@@ -62,8 +41,10 @@
   .amount {
     grid-area: amount;
 
-    .totalUsers {
-      margin-bottom: 22px;
+    > div {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
     }
   }
 }

@@ -9,7 +9,7 @@ import { setJoinTeam } from '@/redux/modal/slice'
 import { Button } from '@/components/UI/Button'
 
 export const JoinTeam = () => {
-  const teams = ['One', 'Two', 'Three']
+  const teams = ['Red Pixels', 'Null Pointers', 'Packet Foxes']
   const [team, setTeam] = useState<string>(teams[0])
   const dispatch = useDispatch()
 

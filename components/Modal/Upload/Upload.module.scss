@@ -1,13 +1,7 @@
 .upload {
-  width: 40%;
+  width: 100%;
+  max-width: 640px;
 
-  @media screen and (max-width: 1366px) {
-    width: 60%;
-  }
-
-  @media screen and (max-width: 720px) {
-    width: 95%;
-  }
 
   .fields {
     display: grid;
@@ -65,9 +59,11 @@
     gap: 10px;
 
     button {
-      font-size: 12px;
-      width: 100px;
-      height: 35px;
+      min-width: 120px;
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 8px;
+      font-size: 14px;
     }
   }
 }

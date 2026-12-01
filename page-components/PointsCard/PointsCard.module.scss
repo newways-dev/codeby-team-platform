@@ -2,18 +2,13 @@
   border-radius: 14px;
   background-color: var(--background-secondary);
 
-  padding-top: 16px;
-  padding-left: 20px;
-  padding-bottom: 10px;
-
-  max-height: 98px;
+  padding: 14px 20px;
 
   display: flex;
   flex-direction: column;
   gap: 2px;
 
   .title {
-    margin-top: -5px;
     color: var(--gray);
     font-weight: 500;
     font-size: 18px;
@@ -21,7 +16,7 @@
   }
   .value {
     font-weight: 700;
-    font-size: 45px;
-    line-height: 57px;
+    font-size: 38px;
+    line-height: 46px;
   }
 }

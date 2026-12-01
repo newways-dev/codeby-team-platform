@@ -9,84 +9,35 @@ import {
 
 export const Chart = () => {
   const data = [
-    {
-      name: 'Янв',
-      uv: 4000,
-      pv: 2400,
-      amt: 2400,
-    },
-    {
-      name: 'Фев',
-      uv: 3000,
-      amt: 2210,
-    },
-    {
-      name: 'Март',
-      uv: 2000,
-      amt: 2290,
-    },
-    {
-      name: 'Апрель',
-      uv: 2780,
-      amt: 2000,
-    },
-    {
-      name: 'Март',
-      uv: 1890,
-      amt: 2181,
-    },
-    {
-      name: 'Июнь',
-      uv: 2540,
-      amt: 2500,
-    },
-    {
-      name: 'Июль',
-      uv: 3390,
-      amt: 2100,
-    },
-    {
-      name: 'Август',
-      uv: 3490,
-      amt: 2100,
-    },
-    {
-      name: 'Сентябрь',
-      uv: 3130,
-      amt: 2100,
-    },
-    {
-      name: 'Октябрь',
-      uv: 3390,
-      amt: 2100,
-    },
-    {
-      name: 'Ноябрь',
-      uv: 3890,
-      amt: 2100,
-    },
-    {
-      name: 'Декабрь',
-      uv: 3190,
-      amt: 2100,
-    },
+    { name: 'Янв', uv: 1900 },
+    { name: 'Фев', uv: 2300 },
+    { name: 'Мар', uv: 2000 },
+    { name: 'Апр', uv: 2780 },
+    { name: 'Май', uv: 2450 },
+    { name: 'Июн', uv: 2900 },
+    { name: 'Июл', uv: 3390 },
+    { name: 'Авг', uv: 3490 },
+    { name: 'Сен', uv: 3130 },
+    { name: 'Окт', uv: 3600 },
+    { name: 'Ноя', uv: 3890 },
+    { name: 'Дек', uv: 4200 },
   ]
 
   return (
-    <ResponsiveContainer width='98%' height={450}>
+    <ResponsiveContainer width='100%' height={300}>
       <LineChart
         width={500}
         height={300}
         data={data}
         margin={{
           top: 5,
-          right: 30,
-          left: 20,
+          right: 16,
+          left: 0,
           bottom: 5,
         }}
       >
-        <XAxis dataKey='name' />
-        <YAxis />
+        <XAxis dataKey='name' tick={{ fontSize: 13 }} interval='preserveStartEnd' />
+        <YAxis width={44} tick={{ fontSize: 13 }} />
         <Tooltip
           itemStyle={{ fontSize: '16px' }}
           labelStyle={{ display: 'none' }}
@@ -102,7 +53,7 @@ export const Chart = () => {
           }}
           cursor={{ fill: 'transparent' }}
         />
-        <Line type='monotone' dataKey='uv' stroke='#9fef00' />
+        <Line type='monotone' dataKey='uv' stroke='#9fef00' strokeWidth={2} />
       </LineChart>
     </ResponsiveContainer>
   )

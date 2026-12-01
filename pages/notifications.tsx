@@ -1,4 +1,5 @@
 import { withLayout } from '@/layout/Layout'
+import { notifications } from '@/helpers/demo'
 import styles from '../styles/Notifications.module.scss'
 
 import Icon from '../public/icons/time.svg'
@@ -6,26 +7,15 @@ import Icon from '../public/icons/time.svg'
 const Notifications = () => {
   return (
     <div className={styles.notifications}>
-      <div className={styles.notification}>
-        <span>Название уведомления</span>
-        <Icon />
-      </div>
-      <div className={styles.notification}>
-        <span>Название уведомления</span>
-        <Icon />
-      </div>
-      <div className={styles.notification}>
-        <span>Название уведомления</span>
-        <Icon />
-      </div>
-      <div className={styles.notification}>
-        <span>Название уведомления</span>
-        <Icon />
-      </div>
-      <div className={styles.notification}>
-        <span>Название уведомления</span>
-        <Icon />
-      </div>
+      {notifications.map((item) => (
+        <div className={styles.notification} key={item.text}>
+          <span>{item.text}</span>
+          <div className={styles.time}>
+            <Icon />
+            {item.time}
+          </div>
+        </div>
+      ))}
     </div>
   )
 }

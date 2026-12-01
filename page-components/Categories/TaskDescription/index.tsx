@@ -1,8 +1,8 @@
 import clsx from 'clsx'
 import Image from 'next/image'
 import { Button, Check, Input } from '@/components'
-import { DetailedHTMLProps, HTMLAttributes } from 'react'
-import image from '../../../public/images/avatar.jpg'
+import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
+import image from '../../../public/images/categories/1.png'
 import styles from './TaskDescription.module.scss'
 
 export interface TaskDescriptionProps
@@ -18,6 +18,8 @@ export const TaskDescription = ({
   desc,
   check,
 }: TaskDescriptionProps) => {
+  const [flag, setFlag] = useState('')
+
   return (
     <div className={clsx(styles.taskDescription, className)}>
       <div className={styles.top}>
@@ -29,10 +31,10 @@ export const TaskDescription = ({
       <div className={styles.flag}>
         <div className={styles.inputContainer}>
           <Input
-            value={'test value'}
-            onChange={() => {}}
+            value={flag}
+            onChange={(e) => setFlag(e.currentTarget.value)}
             status='default'
-            placeholder='Флаг'
+            placeholder='Введите флаг'
             type='text'
             className={styles.input}
           />

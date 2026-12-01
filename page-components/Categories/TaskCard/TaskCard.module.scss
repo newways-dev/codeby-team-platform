@@ -1,8 +1,8 @@
 .taskCard {
   background-color: var(--background);
   border-radius: 14px;
-  max-height: 256px;
-
+  display: flex;
+  flex-direction: column;
   padding: 20px;
 
   .top {
@@ -14,8 +14,8 @@
     position: relative;
 
     img {
-      width: 55px;
-      height: 55px;
+      width: 96px;
+      height: 56px;
       object-fit: cover;
       border-radius: 7px;
     }
@@ -29,13 +29,14 @@
 
   .title {
     font-weight: 700;
-    font-size: 20px;
-    margin-bottom: 16px;
+    font-size: 19px;
+    margin-bottom: 10px;
   }
 
   .desc {
     font-weight: 400;
     font-size: 14px;
+    line-height: 20px;
     color: var(--gray);
     max-width: 320px;
   }
@@ -44,7 +45,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-top: 22px;
+    margin-top: auto;
+    padding-top: 20px;
 
     button {
       cursor: pointer;
@@ -53,7 +55,7 @@
       background-color: var(--background-secondary);
       font-weight: 500;
       font-size: 12px;
-      color: #6d7d93;
+      color: #c3cbd8;
       width: 112px;
       height: 36px;
     }

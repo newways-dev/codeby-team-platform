@@ -33,6 +33,36 @@ body {
   font-family: 'Google Sans', sans-serif;
 }
 
+// buttons and fields use the project font instead of the browser's
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #454b59 transparent;
+}
+
 a {
   text-decoration: none;
   color: inherit;

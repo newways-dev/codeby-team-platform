@@ -1,11 +1,10 @@
 .news {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 26px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
 
-  @media screen and (max-width: 720px) {
-    align-items: center;
-    flex-direction: column;
+  @media screen and (max-width: 450px) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 }

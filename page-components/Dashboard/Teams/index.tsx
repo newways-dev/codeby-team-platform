@@ -6,7 +6,7 @@ export const Teams = () => {
   return (
     <div className={styles.teams}>
       <Link href='/team'>
-        <TeamCard className={styles.card} title='Название команды' count={5} />
+        <TeamCard className={styles.card} title='Red Pixels' count={5} />
       </Link>
     </div>
   )

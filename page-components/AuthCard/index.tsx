@@ -1,7 +1,9 @@
 import { Button, Input } from '@/components'
 import clsx from 'clsx'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
+import Link from 'next/link'
 import TgIcon from '../../public/icons/telegram.svg'
+import Logo from '../../layout/Sidebar/icons/logo.svg'
 import styles from './AuthCard.module.scss'
 
 export interface AuthCardProps
@@ -16,6 +18,9 @@ export const AuthCard = ({ type }: AuthCardProps) => {
 
   return (
     <div className={styles.authCard}>
+      <Link href='/' className={styles.logo} aria-label='Codeby Games'>
+        <Logo />
+      </Link>
       <span className={styles.title}>
         {type === 'login' && 'Войти с помощью'}
       </span>
@@ -102,7 +107,7 @@ export const AuthCard = ({ type }: AuthCardProps) => {
           />
           <Button text='Зарегистрироваться' variant='green' />
           <p>
-            У вас уже есть аккаунт? <span>Войти</span>
+            У вас уже есть аккаунт? <Link href='/SignIn'>Войти</Link>
           </p>
         </div>
       )}
@@ -141,11 +146,12 @@ export const AuthCard = ({ type }: AuthCardProps) => {
             placeholder='Введите ваш пароль'
           />
           <p>
-            Забыли пароль? <span>Восстановить</span>
+            Забыли пароль? <Link href='/restorePassword'>Восстановить</Link>
           </p>
           <Button text='Войти' variant='green' />
           <p>
-            У вас еще нет аккаунта? <span>Зарегистрироваться</span>
+            У вас еще нет аккаунта?{' '}
+            <Link href='/SignUp'>Зарегистрироваться</Link>
           </p>
         </div>
       )}

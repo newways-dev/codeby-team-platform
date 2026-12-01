@@ -19,11 +19,11 @@ export const ChartPie = () => {
   }
 
   return (
-    <PieChart width={250} height={250}>
+    <PieChart width={190} height={190}>
       <Pie
         data={data}
-        cx={100}
-        cy={130}
+        cx='50%'
+        cy='50%'
         innerRadius={60}
         outerRadius={80}
         dataKey='value'

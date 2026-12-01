@@ -1,5 +1,5 @@
 .authCard {
-  padding: 45px 52px;
+  padding: 32px 44px 36px;
   background-color: var(--background);
   border-radius: 14px;
 
@@ -14,6 +14,20 @@
     width: 95%;
     padding-left: 25px;
     padding-right: 25px;
+  }
+
+  .logo {
+    display: flex;
+    margin-bottom: 22px;
+
+    svg {
+      width: 170px;
+      height: 46px;
+    }
+  }
+
+  .title:empty {
+    display: none;
   }
 
   .title {
@@ -57,14 +71,14 @@
     font-weight: 400;
     font-size: 18px;
     color: var(--gray);
-    margin-top: 22px;
+    margin-top: 16px;
   }
 
   .inputs {
     margin-top: 16px;
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 18px;
   }
 
   input {
@@ -76,7 +90,7 @@
   }
 
   button {
-    margin-top: 30px;
+    margin-top: 12px;
   }
 
   p {
@@ -84,9 +98,12 @@
     font-weight: 400;
     font-size: 14px;
     color: var(--gray);
-    span {
-      cursor: pointer;
+    a {
       color: var(--green);
+    }
+
+    a:hover {
+      text-decoration: underline;
     }
   }
 }

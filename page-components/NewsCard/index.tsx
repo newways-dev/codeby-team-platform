@@ -13,6 +13,7 @@ export interface NewsCardProps
   news: string[]
   color: 'black' | 'gray'
   settings?: boolean
+  tags: string[]
 }
 
 export const NewsCard = ({
@@ -22,6 +23,7 @@ export const NewsCard = ({
   news,
   color,
   settings,
+  tags,
 }: NewsCardProps) => {
   const [showMore, setShowMore] = useState<boolean>(false)
 
@@ -35,8 +37,9 @@ export const NewsCard = ({
       )}
     >
       <div className={styles.badges}>
-        <Badge title='Криптография' />
-        <Badge title='Реверс-инжиниринг' />
+        {tags.map((tag) => (
+          <Badge title={tag} key={tag} />
+        ))}
         {settings && (
           <IconButton
             onClick={() => setShowMore(!showMore)}

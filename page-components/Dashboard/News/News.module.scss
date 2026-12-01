@@ -1,15 +1,8 @@
 .news {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
   width: 100%;
-
-  @media screen and (max-width: 1060px) {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-  }
 
   .card {
     width: 100%;

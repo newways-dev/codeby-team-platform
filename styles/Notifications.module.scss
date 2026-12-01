@@ -1,24 +1,41 @@
 .notifications {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
+  gap: 12px;
 
   .notification {
-    border-radius: 14px;
     width: 100%;
-    padding: 8px 12px;
+    min-height: 60px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    background-color: var(--background);
 
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
 
-    background-color: var(--background);
-    height: 56px;
+    font-size: 15px;
+    line-height: 21px;
+
+    .time {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--gray);
+    }
 
     svg {
-      width: 20px;
-      height: 20px;
+      width: 16px;
+      height: 16px;
+    }
+
+    @media screen and (max-width: 600px) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
     }
   }
 }

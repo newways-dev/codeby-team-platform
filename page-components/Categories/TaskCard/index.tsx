@@ -4,7 +4,7 @@ import { TaskStatus } from '@/types/task'
 import { Check, IconButton, MoreOptions, Status } from '@/components'
 import styles from './TaskCard.module.scss'
 
-import image from '../../../public/images/avatar.jpg'
+import image from '../../../public/images/categories/1.png'
 import clsx from 'clsx'
 
 export interface TaskCardProps

@@ -1,16 +1,12 @@
 .activity {
   width: 100%;
   position: relative;
-  padding-top: 50px;
-
-  .chart {
-    margin-left: -30px;
-  }
+  padding-top: 8px;
 
   .select {
     position: absolute;
-    right: 20px;
-    top: -45px;
+    right: 0;
+    top: -50px;
     width: 120px;
   }
 }

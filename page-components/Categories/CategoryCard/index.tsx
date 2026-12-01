@@ -38,7 +38,7 @@ export const CategoryCard = ({
           <Chart value={value} />
           <span className={styles.complete}>Выполнено:</span>
           <p>
-            6<span>/20</span>
+            {value / 5}<span>/20</span>
           </p>
         </div>
       )}
