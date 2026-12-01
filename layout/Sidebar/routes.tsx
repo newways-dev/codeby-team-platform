@@ -35,12 +35,7 @@ export const routes = [
   },
   {
     path: '/admin',
-    name: (
-      <>
-        <span>Панель {<br />}</span>
-        <span>администратора</span>
-      </>
-    ),
+    name: 'Панель администратора',
     icon: <Admin />,
   },
   {

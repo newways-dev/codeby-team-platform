@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { Input } from '@/components/UI/Input'
 import { Select } from '@/components/UI/Select'
@@ -9,22 +10,23 @@ import { setJoinTeam } from '@/redux/modal/slice'
 import { Button } from '@/components/UI/Button'
 
 export const JoinTeam = () => {
+  const { t } = useTranslation()
   const teams = ['Red Pixels', 'Null Pointers', 'Packet Foxes']
   const [team, setTeam] = useState<string>(teams[0])
   const dispatch = useDispatch()
 
   return (
     <div className={styles.joinTeam}>
-      <Card title='Вступить в команду'>
+      <Card title={t('Вступить в команду')}>
         <div className={styles.fields}>
           <div>
-            <p className={styles.title}>Команда</p>
+            <p className={styles.title}>{t('Команда')}</p>
             <Select
               showTitle={false}
               type='select'
-              title='Команда'
+              title={t('Команда')}
               options={teams}
-              placeholder='Выберите команду'
+              placeholder={t('Выберите команду')}
               variant='gray'
               active={team}
               setActive={setTeam}
@@ -38,12 +40,12 @@ export const JoinTeam = () => {
         <div className={styles.buttons}>
           <Button
             onClick={() => dispatch(setJoinTeam(false))}
-            text='Войти'
+            text={t('Войти', { context: 'team' })}
             variant='green'
           />
           <Button
             onClick={() => dispatch(setJoinTeam(false))}
-            text='Отменить'
+            text={t('Отменить')}
             variant='red'
           />
         </div>

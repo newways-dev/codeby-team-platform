@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { DetailedHTMLProps, HTMLAttributes } from 'react'
 import { Card } from '@/page-components/Card'
@@ -18,9 +19,10 @@ export const TaskAddition = ({
   help,
   files,
 }: TaskAdditionProps) => {
+  const { t } = useTranslation()
   return (
     <div className={clsx(styles.taskAddition, className)}>
-      <Card title='До перезагрузки задания'>
+      <Card title={t('До перезагрузки задания')}>
         <div className={styles.timeLeft}>
           <span>{timeLeft}</span>
         </div>
@@ -29,7 +31,7 @@ export const TaskAddition = ({
           variant='gray'
           showTitle
           className={styles.files}
-          title='Файлы'
+          title={t('Файлы')}
           options={files}
         />
         <div className={styles.help}>
@@ -39,13 +41,13 @@ export const TaskAddition = ({
               variant='gray'
               showTitle
               key={index}
-              title={`Подсказка №${index + 1}`}
+              title={t('Подсказка №{{number}}', { number: index + 1 })}
               options={Array(item)}
             />
           ))}
         </div>
         <Link href='/categories'>
-          <Button variant='white' text='Вернуться к категориям' />
+          <Button variant='white' text={t('Вернуться к категориям')} />
         </Link>
       </Card>
     </div>

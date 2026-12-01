@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
 import Icon from '../../public/icons/Search.svg'
@@ -9,6 +10,7 @@ export interface MobileSearchProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {}
 
 export const MobileSearch = ({ className }: MobileSearchProps) => {
+  const { t } = useTranslation()
   // TEST
   const [open, setOpen] = useState<boolean>(false)
 
@@ -17,7 +19,7 @@ export const MobileSearch = ({ className }: MobileSearchProps) => {
       {!open && <Icon onClick={() => setOpen(!open)} />}
       {open && (
         <div className={styles.input}>
-          <input type='text' placeholder='Поиск' />
+          <input type='text' placeholder={t('Поиск')} />
           <span onClick={() => setOpen(false)}>X</span>
         </div>
       )}

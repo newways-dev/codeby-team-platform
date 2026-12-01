@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useState } from 'react'
 import {
@@ -33,6 +34,7 @@ const categories = [
 ]
 
 export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
+  const { t } = useTranslation()
   const [image, setImage] = useState([])
   const [visibility, setVisibility] = useState<boolean>(false)
   const [category, setCategory] = useState<string>('Выберите категорию')
@@ -91,7 +93,7 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
                 >
                   <UploadImage />
                 </button>
-                <span className={styles.uploadText}>Загрузите иконку</span>
+                <span className={styles.uploadText}>{t('Загрузите иконку')}</span>
               </div>
               &nbsp;
               {imageList.map((image, index) => (
@@ -122,33 +124,33 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
             </div>
           )}
         </ImageUploading>
-        <span className={styles.visibility}>Видимость</span>
+        <span className={styles.visibility}>{t('Видимость')}</span>
         <div className={styles.radioContainer}>
           <RadioInput
             checked={visibility === true}
-            text='Видна'
+            text={t('Видна')}
             onChange={() => setVisibility(!visibility)}
           />
           <RadioInput
             checked={visibility === false}
-            text='Не видна'
+            text={t('Не видна')}
             onChange={() => setVisibility(!visibility)}
           />
         </div>
         <div className={styles.fields}>
           <div className={styles.left}>
             <div className={styles.category}>
-              <span className={styles.categoryTitle}>Категория</span>
+              <span className={styles.categoryTitle}>{t('Категория')}</span>
               <Select
                 className={styles.select}
                 active={category}
                 setActive={setCategory}
                 showTitle={false}
-                placeholder='Выберите категорию'
+                placeholder={t('Выберите категорию')}
                 type='select'
                 variant='gray'
                 options={categories}
-                title='Категория'
+                title={t('Категория')}
               />
             </div>
             <Input
@@ -157,8 +159,8 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
               value={name}
               status='default'
               type='text'
-              placeholder='Введите название'
-              title='Название'
+              placeholder={t('Введите название')}
+              title={t('Название')}
             />
             <Input
               className={styles.desc}
@@ -166,8 +168,8 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
               value={desc}
               status='default'
               type='textarea'
-              placeholder='Введите описание'
-              title='Описание'
+              placeholder={t('Введите описание')}
+              title={t('Описание')}
             />
           </div>
           <div className={styles.right}>
@@ -177,8 +179,8 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
               value={points}
               status='default'
               type='text'
-              placeholder='Введите'
-              title='Очки за выполнение'
+              placeholder={t('Введите')}
+              title={t('Очки за выполнение')}
             />
             <Input
               className={styles.flag}
@@ -186,8 +188,8 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
               value={flag}
               status='default'
               type='text'
-              placeholder='Введите'
-              title='Верный флаг'
+              placeholder={t('Введите')}
+              title={t('Верный флаг')}
             />
             <div className={styles.helpOne}>
               <Input
@@ -195,8 +197,8 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
                 value={help}
                 status='default'
                 type='text'
-                placeholder='Введите'
-                title='Подсказка'
+                placeholder={t('Введите')}
+                title={t('Подсказка')}
               />
               {helps.length > 0 &&
                 helps.map((item, index) => (
@@ -209,7 +211,7 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
                   />
                 ))}
               <button onClick={() => handleAddHelp()} className={styles.add}>
-                <Add /> Добавить
+                <Add />{' '}{t('Добавить')}
               </button>
             </div>
           </div>
@@ -220,10 +222,10 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
           onClick={() => setAdd && setAdd(false)}
           className={styles.publish}
           variant='green'
-          text={type === 'edit' ? 'Сохранить изменения' : 'Создать задание'}
+          text={type === 'edit' ? t('Сохранить изменения') : t('Создать задание')}
         />
         <button onClick={handleCancel} className={styles.cancel}>
-          Отменить
+          {t('Отменить')}
         </button>
       </div>
     </div>

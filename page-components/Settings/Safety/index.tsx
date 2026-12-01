@@ -1,8 +1,10 @@
+import { useTranslation } from 'react-i18next'
 import { Input } from '@/components'
 import { useState } from 'react'
 import styles from './Safety.module.scss'
 
 export const Safety = () => {
+  const { t } = useTranslation()
   const [email, setEmail] = useState<string>('')
   const [newEmail, setNewEmail] = useState<string>('')
   const [confirmEmail, setConfirmEmail] = useState<string>('')
@@ -26,7 +28,7 @@ export const Safety = () => {
               ? 'true'
               : 'default'
           }
-          desc='*Ваш email является логином для входа.'
+          desc={t('*Ваш email является логином для входа.')}
           placeholder='alex@example.com'
           type='email'
           title='Email'
@@ -45,13 +47,13 @@ export const Safety = () => {
                 ? 'true'
                 : 'default'
             }
-            desc='*Если вы забыли пароль, новый будет отправлен на ваш email.'
+            desc={t('*Если вы забыли пароль, новый будет отправлен на ваш email.')}
             type='password'
-            title='Текущий пароль'
+            title={t('Текущий пароль')}
             className={styles.password}
           />
           <div className={styles.forgotPassword}>
-            <p>Забыли пароль?</p> &nbsp; <span>Восстановить</span>
+            <p>{t('Забыли пароль?')}</p> &nbsp; <span>{t('Восстановить')}</span>
           </div>
         </div>
         <Input
@@ -67,7 +69,7 @@ export const Safety = () => {
               : 'default'
           }
           className={styles.newEmail}
-          title='Новый email'
+          title={t('Новый email')}
           type='email'
         />
         <Input
@@ -83,7 +85,7 @@ export const Safety = () => {
               : 'default'
           }
           className={styles.newPassword}
-          title='Новый пароль'
+          title={t('Новый пароль')}
           type='password'
         />
         <Input
@@ -99,7 +101,7 @@ export const Safety = () => {
               : 'default'
           }
           className={styles.confirmEmail}
-          title='Подтвердите email'
+          title={t('Подтвердите email')}
           type='email'
         />
         <Input
@@ -115,7 +117,7 @@ export const Safety = () => {
               : 'default'
           }
           className={styles.confirmPassword}
-          title='Подтвердите пароль'
+          title={t('Подтвердите пароль')}
           type='password'
         />
       </div>

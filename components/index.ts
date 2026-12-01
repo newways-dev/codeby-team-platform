@@ -11,6 +11,7 @@ export * from './UI/IconButton'
 export * from './UI/RadioInput'
 
 export * from './Search'
+export * from './LanguageSwitcher'
 export * from './Notification'
 export * from './Profile'
 export * from './MobileSearch'

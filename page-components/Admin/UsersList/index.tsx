@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useState } from 'react'
 import { users } from '@/helpers/users'
@@ -6,6 +7,7 @@ import ReactPaginate from 'react-paginate'
 import styles from './UsersList.module.scss'
 
 export const UsersList = () => {
+  const { t } = useTranslation()
   const [itemOffset, setItemOffset] = useState(0)
   const itemsPerPage = 10
   const items = users
@@ -23,10 +25,10 @@ export const UsersList = () => {
     <div className={styles.usersList}>
       <div className={styles.top}>
         <span>№</span>
-        <span>Логин</span>
-        <span>Роль</span>
-        <span>Баллы</span>
-        <span>Решено заданий</span>
+        <span>{t('Логин')}</span>
+        <span>{t('Роль')}</span>
+        <span>{t('Баллы')}</span>
+        <span>{t('Решено заданий')}</span>
       </div>
       <ul className={styles.list}>
         {currentItems &&

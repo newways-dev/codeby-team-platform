@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { IconButton, MoreOptions } from '@/components'
 import clsx from 'clsx'
 import Image, { StaticImageData } from 'next/image'
@@ -22,6 +23,7 @@ export const CategoryCard = ({
   value,
   type,
 }: CategoryCardProps) => {
+  const { t } = useTranslation()
   const [showMore, setShowMore] = useState<boolean>(false)
 
   return (
@@ -29,14 +31,14 @@ export const CategoryCard = ({
       <div className={styles.left}>
         <Image src={image} alt='' />
         <div className={styles.info}>
-          <span className={styles.title}>{title}</span>
-          <span className={styles.desc}>{desc}</span>
+          <span className={styles.title}>{t(title)}</span>
+          <span className={styles.desc}>{t(desc)}</span>
         </div>
       </div>
       {type === 'user' && (
         <div className={styles.chart}>
           <Chart value={value} />
-          <span className={styles.complete}>Выполнено:</span>
+          <span className={styles.complete}>{t('Выполнено:')}</span>
           <p>
             {value / 5}<span>/20</span>
           </p>

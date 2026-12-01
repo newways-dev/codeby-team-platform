@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import styles from './Progress.module.scss'
 
@@ -8,6 +9,7 @@ import photo from '../../../public/images/avatar.jpg'
 import { ProgressBar } from '@/components'
 
 export const Progress = () => {
+  const { t } = useTranslation()
   return (
     <div className={styles.progress}>
       <div className={styles.top}>
@@ -20,7 +22,7 @@ export const Progress = () => {
         />
         <div className={styles.info}>
           <span>night_owl</span>
-          <p>128 дней с Codeby.Games</p>
+          <p>{t('128 дней с Codeby.Games')}</p>
         </div>
       </div>
       <div className={styles.data}>
@@ -28,7 +30,7 @@ export const Progress = () => {
           <ScoreIcon />
           <div className={styles.itemData}>
             <div>
-              <span>Заработано баллов</span>
+              <span>{t('Заработано баллов')}</span>
               <span>5600</span>
             </div>
             <ProgressBar progress='50' />
@@ -38,7 +40,7 @@ export const Progress = () => {
           <RatingIcon />
           <div className={styles.itemData}>
             <div>
-              <span>Рейтинг</span>
+              <span>{t('Рейтинг')}</span>
               <span>6998</span>
             </div>
             <ProgressBar progress='100' />

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { Badge, IconButton, MoreOptions } from '@/components'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
@@ -25,6 +26,7 @@ export const NewsCard = ({
   settings,
   tags,
 }: NewsCardProps) => {
+  const { t } = useTranslation()
   const [showMore, setShowMore] = useState<boolean>(false)
 
   return (
@@ -55,15 +57,15 @@ export const NewsCard = ({
           />
         )}
       </div>
-      <span className={styles.title}>{title}</span>
+      <span className={styles.title}>{t(title)}</span>
       <ul>
         {news.map((item, i) => (
-          <li key={i}>{item}</li>
+          <li key={i}>{t(item)}</li>
         ))}
       </ul>
       <div className={styles.publish}>
         <Time />
-        Опубликовано {published}
+        {t('Опубликовано')}{' '}{published}
       </div>
     </div>
   )

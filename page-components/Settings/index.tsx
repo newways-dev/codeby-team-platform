@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useState } from 'react'
 import { Edit } from './Edit'
@@ -9,6 +10,7 @@ import useWindowSize from '@/hooks/useWindowSize'
 import { Safety } from './Safety'
 
 export const Settings = () => {
+  const { t } = useTranslation()
   const [page, setPage] = useState<SettingsPage>('edit')
   const [mobilePage, setMobilePage] = useState<SettingsMobilePage>('none')
 
@@ -26,13 +28,13 @@ export const Settings = () => {
             className={clsx({ [styles.active]: page === 'edit' })}
             onClick={() => setPage('edit')}
           >
-            Редактировать профиль
+            {t('Редактировать профиль')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'safety' })}
             onClick={() => setPage('safety')}
           >
-            Безопасность
+            {t('Безопасность')}
           </li>
         </ul>
       </div>
@@ -43,21 +45,21 @@ export const Settings = () => {
               className={clsx({ [styles.active]: page === 'edit' })}
               onClick={() => setMobilePage('mobileEdit')}
             >
-              <span>Редактировать профиль</span>
+              <span>{t('Редактировать профиль')}</span>
               <Arrow />
             </li>
             <li
               className={clsx({ [styles.active]: page === 'safety' })}
               onClick={() => setMobilePage('mobileSafety')}
             >
-              <span>Безопасность</span>
+              <span>{t('Безопасность')}</span>
               <Arrow />
             </li>
             <li
               className={clsx({ [styles.active]: page === 'notifications' })}
               onClick={() => setMobilePage('mobileNotifications')}
             >
-              <span>Уведомления</span>
+              <span>{t('Уведомления')}</span>
               <Arrow />
             </li>
           </ul>
@@ -72,10 +74,10 @@ export const Settings = () => {
           <Button
             onClick={() => setMobilePage('none')}
             className={styles.save}
-            text='Сохранить изменения'
+            text={t('Сохранить изменения')}
             variant='green'
           />
-          <button className={styles.delete}>Удалить аккаунт</button>
+          <button className={styles.delete}>{t('Удалить аккаунт')}</button>
         </div>
       )}
     </div>

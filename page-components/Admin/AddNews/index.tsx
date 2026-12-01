@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import {
   DetailedHTMLProps,
@@ -18,6 +19,7 @@ export interface AddNewsProps
 }
 
 export const AddNews = ({ className, setAdd, setEdit, type }: AddNewsProps) => {
+  const { t } = useTranslation()
   const [title, setTitle] = useState<string>('')
   const [desc, setDesc] = useState<string>('')
   const [newTag, setNewTag] = useState<string>('')
@@ -50,7 +52,7 @@ export const AddNews = ({ className, setAdd, setEdit, type }: AddNewsProps) => {
           ))}
         <div className={styles.newTag}>
           <input
-            placeholder='Введите тэг'
+            placeholder={t('Введите тэг')}
             value={newTag}
             type='text'
             onChange={(e) => setNewTag(e.target.value)}
@@ -70,8 +72,8 @@ export const AddNews = ({ className, setAdd, setEdit, type }: AddNewsProps) => {
           status='default'
           value={title}
           type='text'
-          placeholder='Введите заголовок'
-          title='Заголовок'
+          placeholder={t('Введите заголовок')}
+          title={t('Заголовок')}
         />
         <Input
           className={styles.desc}
@@ -79,8 +81,8 @@ export const AddNews = ({ className, setAdd, setEdit, type }: AddNewsProps) => {
           value={desc}
           status='default'
           type='textarea'
-          placeholder='Введите описание новости'
-          title='Описание'
+          placeholder={t('Введите описание новости')}
+          title={t('Описание')}
         />
       </div>
       <div className={styles.buttons}>
@@ -88,10 +90,10 @@ export const AddNews = ({ className, setAdd, setEdit, type }: AddNewsProps) => {
           onClick={() => setAdd && setAdd(false)}
           className={styles.publish}
           variant='green'
-          text={type === 'edit' ? 'Сохранить изменения' : 'Опубликовать'}
+          text={type === 'edit' ? t('Сохранить изменения') : t('Опубликовать')}
         />
         <button onClick={handleCancel} className={styles.cancel}>
-          Отменить
+          {t('Отменить')}
         </button>
       </div>
     </div>

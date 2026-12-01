@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { withLayout } from '@/layout/Layout'
 import {
@@ -11,26 +12,27 @@ import {
 import styles from '../styles/Profile.module.scss'
 
 const Profile = () => {
+  const { t } = useTranslation()
   const complete = true
 
   return (
     <div className={styles.profile}>
-      <Card title='Мой прогресс' className={styles.progress}>
+      <Card title={t('Мой прогресс')} className={styles.progress}>
         <Progress />
       </Card>
-      <Card title='Информация' className={styles.info}>
+      <Card title={t('Информация')} className={styles.info}>
         <Info />
       </Card>
       <Card
-        title='Выполнено заданий'
+        title={t('Выполнено заданий')}
         className={clsx(styles.complete, { [styles.noComplete]: !complete })}
       >
         <Complete />
       </Card>
-      <Card title='Мои баллы' className={styles.points}>
+      <Card title={t('Мои баллы')} className={styles.points}>
         <Points />
       </Card>
-      <Card title='Активность' className={styles.activity}>
+      <Card title={t('Активность')} className={styles.activity}>
         <Activity />
       </Card>
     </div>

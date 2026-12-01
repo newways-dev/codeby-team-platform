@@ -16,6 +16,16 @@
     padding-right: 25px;
   }
 
+  .language {
+    align-self: flex-end;
+    margin: -14px -24px 10px 0;
+
+    // the card styles every button; these two keep their own size
+    button {
+      margin-top: 0;
+    }
+  }
+
   .logo {
     display: flex;
     margin-bottom: 22px;

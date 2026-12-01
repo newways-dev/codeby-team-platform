@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useState } from 'react'
 import { withLayout } from '@/layout/Layout'
@@ -8,6 +9,7 @@ import { useDispatch } from 'react-redux'
 import { setAddIntoTeam } from '@/redux/modal/slice'
 
 const Team = () => {
+  const { t } = useTranslation()
   const team = false
   const [page, setPage] = useState<string>('Инфо')
   const [edit, setEdit] = useState<boolean>(false)
@@ -47,7 +49,7 @@ const Team = () => {
                   <Button
                     onClick={() => dispatch(setAddIntoTeam(true))}
                     className={styles.invite}
-                    text='Пригласить'
+                    text={t('Пригласить')}
                     variant='green'
                   />
                 </>
@@ -60,19 +62,19 @@ const Team = () => {
                 className={clsx({ [styles.active]: page === 'Инфо' })}
                 onClick={() => setPage('Инфо')}
               >
-                Инфо
+                {t('Инфо')}
               </li>
               <li
                 className={clsx({ [styles.active]: page === 'Участники' })}
                 onClick={() => setPage('Участники')}
               >
-                Участники
+                {t('Участники')}
               </li>
               <li
                 className={clsx({ [styles.active]: page === 'Заявки' })}
                 onClick={() => setPage('Заявки')}
               >
-                Заявки
+                {t('Заявки')}
               </li>
             </ul>
             <div className={styles.buttons}>
@@ -92,7 +94,7 @@ const Team = () => {
                   <Button
                     onClick={() => dispatch(setAddIntoTeam(true))}
                     className={styles.invite}
-                    text='Пригласить'
+                    text={t('Пригласить')}
                     variant='green'
                   />
                 </>

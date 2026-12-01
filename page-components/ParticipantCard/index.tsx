@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { DetailedHTMLProps, HTMLAttributes } from 'react'
 import Image from 'next/image'
 import Delete from '../../public/icons/close-red.svg'
@@ -21,6 +22,7 @@ export const ParticipantCard = ({
   className,
   ...props
 }: ParticipantCardProps) => {
+  const { t } = useTranslation()
   return (
     <div {...props} className={clsx(styles.participantCard, className)}>
       <div className={styles.wrapper}>
@@ -29,7 +31,7 @@ export const ParticipantCard = ({
           <p className={styles.nickname}>{nickname}</p>
           <p className={styles.email}>{email}</p>
         </div>
-        {showRole && <p className={styles.role}>{role}</p>}
+        {showRole && <p className={styles.role}>{t(role || '')}</p>}
       </div>
       <Delete />
     </div>

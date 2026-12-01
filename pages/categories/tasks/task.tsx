@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { withLayout } from '@/layout/Layout'
 import { categories } from '@/helpers/categories'
 import { CategoryCard } from '@/page-components/Categories/CategoryCard'
@@ -5,6 +6,7 @@ import { TaskAddition, TaskDescription } from '@/page-components'
 import styles from '../../../styles/Tasks.module.scss'
 
 const Task = () => {
+  const { t } = useTranslation()
   const task = categories[0]
   const files = ['calculator.zip', 'server.log', 'notes.txt']
   const help = [
@@ -24,8 +26,8 @@ const Task = () => {
       <div className={styles.cards}>
         <TaskDescription
           className={styles.desc}
-          title='Безопасный калькулятор'
-          desc='Я вроде пофиксил уязвимости, что были в прошлой версии калькулятора...'
+          title={t('Безопасный калькулятор')}
+          desc={t('Я вроде пофиксил уязвимости, что были в прошлой версии калькулятора...')}
           check
         />
         <TaskAddition

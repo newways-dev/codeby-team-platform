@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Card, ParticipantCard } from '@/page-components'
 import styles from './AddIntoTeam.module.scss'
 import Delete from '../../../public/icons/delete-tag.svg'
@@ -29,6 +30,7 @@ const usersData = [
 ]
 
 export const AddIntoTeam = () => {
+  const { t } = useTranslation()
   const [selected, setSelected] = useState<UserType[]>([])
   const [users, setUsers] = useState<UserType[]>([])
   const dispatch = useDispatch()
@@ -57,9 +59,9 @@ export const AddIntoTeam = () => {
 
   return (
     <div className={styles.addIntoTeam}>
-      <Card title='Добавить участников'>
+      <Card title={t('Добавить участников')}>
         <div className={styles.wrapper}>
-          <p className={styles.title}>Пригласить</p>
+          <p className={styles.title}>{t('Пригласить')}</p>
           <div className={styles.selected}>
             {selected.length > 0 &&
               selected.map((item, index) => (
@@ -70,11 +72,11 @@ export const AddIntoTeam = () => {
               ))}
             <Button
               onClick={() => dispatch(setAddIntoTeam(false))}
-              text='Пригласить'
+              text={t('Пригласить')}
               variant='green'
             />
           </div>
-          <p className={styles.title}>Участники</p>
+          <p className={styles.title}>{t('Участники')}</p>
           <div className={styles.users}>
             {users.map((user, index) => (
               <ParticipantCard

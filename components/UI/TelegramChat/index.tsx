@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { DetailedHTMLProps, HTMLAttributes } from 'react'
 import Telegram from '../../../public/icons/telegram.svg'
@@ -12,6 +13,7 @@ export interface TelegramChatProps
 }
 
 export const TelegramChat = ({ className, variant }: TelegramChatProps) => {
+  const { t } = useTranslation()
   return (
     <button
       className={clsx(
@@ -22,7 +24,7 @@ export const TelegramChat = ({ className, variant }: TelegramChatProps) => {
         )
       )}
     >
-      {variant === 'open' && <p>Чат Telegram</p>}
+      {variant === 'open' && <p>{t('Чат Telegram')}</p>}
       <Telegram />
     </button>
   )

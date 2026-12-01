@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import { topFifty } from '@/helpers/topFifrty'
 import ReactPaginate from 'react-paginate'
@@ -5,6 +6,7 @@ import styles from './TopFifty.module.scss'
 import clsx from 'clsx'
 
 export const TopFifty = () => {
+  const { t } = useTranslation()
   const [itemOffset, setItemOffset] = useState(0)
   const itemsPerPage = 10
   const items = topFifty
@@ -22,9 +24,9 @@ export const TopFifty = () => {
     <div className={styles.topFifty}>
       <div className={styles.top}>
         <span>№</span>
-        <span>Логин</span>
-        <span>Баллы</span>
-        <span>Решено заданий</span>
+        <span>{t('Логин')}</span>
+        <span>{t('Баллы')}</span>
+        <span>{t('Решено заданий')}</span>
       </div>
       <ul className={styles.list}>
         {currentItems &&

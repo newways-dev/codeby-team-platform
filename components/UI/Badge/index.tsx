@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import styles from './Badge.module.scss'
 import { DetailedHTMLProps, HTMLAttributes } from 'react'
 
@@ -7,9 +8,10 @@ export interface BadgeProps
 }
 
 export const Badge = ({ className, title }: BadgeProps) => {
+  const { t } = useTranslation()
   return (
     <div className={styles.badge}>
-      <p>{title}</p>
+      <p>{t(title)}</p>
     </div>
   )
 }

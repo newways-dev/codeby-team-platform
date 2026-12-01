@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import {
   DetailedHTMLProps,
@@ -30,6 +31,7 @@ export const Select = ({
   showTitle,
   variant,
 }: SelectProps) => {
+  const { t } = useTranslation()
   const [open, setOpen] = useState<boolean>(false)
 
   const handleClick = () => {}
@@ -44,8 +46,8 @@ export const Select = ({
         { [styles.gray]: variant === 'gray' }
       )}
     >
-      {showTitle && <p>{title}</p>}
-      {!showTitle && <p>{active}</p>}
+      {showTitle && <p>{t(title)}</p>}
+      {!showTitle && <p>{t(active || '')}</p>}
       {open && setActive && (
         <div className={styles.options}>
           <ul>
@@ -54,7 +56,7 @@ export const Select = ({
                 onClick={() => type === 'select' && setActive(option as string)}
                 key={index}
               >
-                {option}
+                {t(option)}
               </li>
             ))}
           </ul>
@@ -64,7 +66,7 @@ export const Select = ({
         <div className={styles.options}>
           <ul>
             {options.map((option, index) => (
-              <li key={index}>{option}</li>
+              <li key={index}>{t(option)}</li>
             ))}
           </ul>
         </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import Link from 'next/link'
 import { routes } from './routes'
@@ -21,6 +22,7 @@ export interface SidebarProps
 }
 
 export const Sidebar = ({ className }: SidebarProps) => {
+  const { t } = useTranslation()
   const [open, setOpen] = useState<boolean>(true)
   const { openMenu } = useSelector(selectMenu)
   const role = useSelector(selectUserRole)
@@ -97,7 +99,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                 {route === '/' && <DashboardActive />}
                 {route !== '/' && routes[0].icon}
               </div>
-              {open && <p>{routes[0].name}</p>}
+              {open && <p>{t(routes[0].name)}</p>}
               <div
                 className={clsx(
                   route === routes[0].path && styles.activeBorder
@@ -129,7 +131,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
               >
                 {routes[1].icon}
               </div>
-              {open && <p>{routes[1].name}</p>}
+              {open && <p>{t(routes[1].name)}</p>}
               <div
                 className={clsx(
                   route === routes[1].path && styles.activeBorder
@@ -169,7 +171,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
               >
                 {routes[2].icon}
               </div>
-              {open && <p>{routes[2].name}</p>}
+              {open && <p>{t(routes[2].name)}</p>}
               <div
                 className={clsx(
                   route === routes[2].path && styles.activeBorder
@@ -201,7 +203,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
               >
                 {routes[3].icon}
               </div>
-              {open && <p>{routes[3].name}</p>}
+              {open && <p>{t(routes[3].name)}</p>}
               <div
                 className={clsx(
                   route === routes[3].path && styles.activeBorder
@@ -233,7 +235,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
               >
                 {routes[4].icon}
               </div>
-              {open && <p>{routes[4].name}</p>}
+              {open && <p>{t(routes[4].name)}</p>}
               <div
                 className={clsx(
                   route === routes[4].path && styles.activeBorder
@@ -271,7 +273,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                   >
                     {routes[5].icon}
                   </div>
-                  {open && <p>{routes[5].name}</p>}
+                  {open && <p>{t(routes[5].name)}</p>}
                   <div
                     className={clsx(
                       route === routes[5].path && styles.activeBorder
@@ -304,7 +306,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                 >
                   {routes[6].icon}
                 </div>
-                {open && <p>{routes[6].name}</p>}
+                {open && <p>{t(routes[6].name)}</p>}
                 <div
                   className={clsx(
                     route === routes[6].path && styles.activeBorder
@@ -326,7 +328,7 @@ export const Sidebar = ({ className }: SidebarProps) => {
                 )}
               >
                 <div>{routes[7].icon}</div>
-                {open && <p>{routes[7].name}</p>}
+                {open && <p>{t(routes[7].name)}</p>}
                 <div />
               </Link>
             </li>

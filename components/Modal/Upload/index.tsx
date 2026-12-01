@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { DetailedHTMLProps, FormEvent, HTMLAttributes, useState } from 'react'
 import { Card } from '@/page-components'
 import { setOpenUpload } from '@/redux/modal/slice'
@@ -11,6 +12,7 @@ export interface UploadProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {}
 
 export const Upload = ({}: UploadProps) => {
+  const { t } = useTranslation()
   const types = ['Docker', 'Файлы']
   const [title, setTitle] = useState<string>('')
   const [ports, setPorts] = useState<string>('')
@@ -33,8 +35,8 @@ export const Upload = ({}: UploadProps) => {
   return (
     <div className={styles.upload}>
       <Card
-        title='Добавить части задания'
-        desc=' Укажите дополнительные параметры для задания'
+        title={t('Добавить части задания')}
+        desc={t(' Укажите дополнительные параметры для задания')}
       >
         <div className={styles.fields}>
           <Input
@@ -43,17 +45,17 @@ export const Upload = ({}: UploadProps) => {
             status='default'
             value={title}
             onChange={(e) => setTitle(e.currentTarget.value)}
-            title='Заголовок'
-            placeholder='Введите'
+            title={t('Заголовок')}
+            placeholder={t('Введите')}
           />
           <div className={styles.type}>
-            <span>Тип</span>
+            <span>{t('Тип')}</span>
             <Select
               className={styles.select}
               active={type}
               setActive={setType}
               type='select'
-              title='Тип'
+              title={t('Тип')}
               showTitle={false}
               variant='gray'
               options={types}
@@ -65,13 +67,13 @@ export const Upload = ({}: UploadProps) => {
             value={ports}
             type='text'
             onChange={(e) => setPorts(e.currentTarget.value)}
-            title='Порты'
+            title={t('Порты')}
             placeholder='8080:80,8022:22'
           />
           <div className={styles.heading}>
             <Input
-              title='Заголовок'
-              placeholder='Выберите материалы'
+              title={t('Заголовок')}
+              placeholder={t('Выберите материалы')}
               status='default'
               type='file'
               value={file}
@@ -80,7 +82,7 @@ export const Upload = ({}: UploadProps) => {
             <Button
               onClick={uploadFile}
               className={styles.upload}
-              text='Загрузить'
+              text={t('Загрузить')}
               variant='white'
             />
           </div>
@@ -88,12 +90,12 @@ export const Upload = ({}: UploadProps) => {
         <div className={styles.buttons}>
           <Button
             onClick={() => dispatch(setOpenUpload(false))}
-            text='Добавить'
+            text={t('Добавить')}
             variant='green'
           />
           <Button
             onClick={() => dispatch(setOpenUpload(false))}
-            text='Отменить'
+            text={t('Отменить')}
             variant='red'
           />
         </div>

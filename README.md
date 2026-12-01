@@ -58,9 +58,16 @@ Role determines what's reachable: the admin panel route redirects non-admin user
 | Language | TypeScript (`strict`) | Type safety across components, state and mock data |
 | State | Redux Toolkit + React Redux | Cross-cutting UI state: role, modals, mobile nav |
 | Styling | Sass / CSS Modules | Per-component scoped styles |
+| Languages | i18next + react-i18next | English by default with an EN / RU switch; the choice is remembered |
 | Charts | Recharts | Points/progress charts on the dashboard and profile |
 | Animation | Framer Motion | Transitions (modals, menus) |
 | Icons | SVGR (`@svgr/webpack`) | SVGs imported as React components |
+
+---
+
+## Languages
+
+The platform was designed in Russian. The interface and the demo content are available in **English and Russian**: use the EN / RU switch in the header or on the sign-in screens, or open a page with `?lng=ru`. The Russian texts are the translation keys, so English lives in one file, [i18n/en.ts](i18n/en.ts). The logo is part of the client's brand and stays as it is.
 
 ---
 
@@ -95,6 +102,7 @@ Open [http://localhost:3000](http://localhost:3000). No environment variables ar
 ├── page-components/  # Composed, page-specific blocks (Dashboard, Admin, Team, Profile, ...)
 ├── components/       # Reusable UI primitives (Button, Input, Select, Modal, ...)
 ├── layout/           # Header, Sidebar, page layout wrapper
+├── i18n/             # Language setup and the English dictionary
 ├── redux/            # Redux Toolkit slices + selectors (user, modal, mobileMenu)
 ├── hooks/            # Shared hooks (e.g. useWindowSize)
 ├── helpers/          # Static mock data (categories, users, leaderboard)

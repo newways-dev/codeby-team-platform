@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/UI/Button'
 import { Input } from '@/components/UI/Input'
 import { Card } from '@/page-components'
@@ -7,6 +8,7 @@ import { useDispatch } from 'react-redux'
 import styles from './CreateTeam.module.scss'
 
 export const CreateTeam = () => {
+  const { t } = useTranslation()
   const [name, setName] = useState<string>('')
   const [desc, setDesc] = useState<string>('')
   const dispatch = useDispatch()
@@ -14,36 +16,36 @@ export const CreateTeam = () => {
   return (
     <div className={styles.createTeam}>
       <Card
-        desc='Создайте свою команду для совместного решения заданий'
-        title='Создать команду'
+        desc={t('Создайте свою команду для совместного решения заданий')}
+        title={t('Создать команду')}
       >
         <div className={styles.fields}>
           <Input
-            title='Название'
+            title={t('Название')}
             value={name}
             status='default'
             onChange={(e) => setName(e.currentTarget.value)}
-            placeholder='Введите название команды'
+            placeholder={t('Введите название команды')}
             type='text'
           />
           <Input
-            title='Описание'
+            title={t('Описание')}
             value={desc}
             status='default'
             onChange={(e) => setDesc(e.currentTarget.value)}
-            placeholder='Введите описание команды'
+            placeholder={t('Введите описание команды')}
             type='textarea'
           />
         </div>
         <div className={styles.buttons}>
           <Button
             onClick={() => dispatch(setCreateTeam(false))}
-            text='Добавить'
+            text={t('Добавить')}
             variant='green'
           />
           <Button
             onClick={() => dispatch(setCreateTeam(false))}
-            text='Отменить'
+            text={t('Отменить')}
             variant='red'
           />
         </div>

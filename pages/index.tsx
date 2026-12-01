@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { withLayout } from '@/layout/Layout'
 import {
   Card,
@@ -12,27 +13,28 @@ import clsx from 'clsx'
 import styles from '../styles/Home.module.scss'
 
 const Home = () => {
+  const { t } = useTranslation()
   const complete = true
 
   return (
     <div className={styles.homeGrid}>
-      <Card title='Прогресс' className={styles.progress}>
+      <Card title={t('Прогресс')} className={styles.progress}>
         <Progress />
       </Card>
-      <Card title='Последние новости' className={styles.news}>
+      <Card title={t('Последние новости')} className={styles.news}>
         <News />
       </Card>
-      <Card title='Команда' className={styles.teams}>
+      <Card title={t('Команда')} className={styles.teams}>
         <Teams />
       </Card>
-      <Card title='Рейтинг Топ-10 участников' className={styles.top10}>
+      <Card title={t('Рейтинг Топ-10 участников')} className={styles.top10}>
         <TopTen />
       </Card>
-      <Card title='Рейтинг Топ-50 участников' className={styles.top50}>
+      <Card title={t('Рейтинг Топ-50 участников')} className={styles.top50}>
         <TopFifty />
       </Card>
       <Card
-        title='Выполнено заданий'
+        title={t('Выполнено заданий')}
         className={clsx(styles.complete, { [styles.noComplete]: !complete })}
       >
         <Complete />

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import {
   BarChart,
   Bar,
@@ -9,6 +10,7 @@ import {
 import { topFifty } from '@/helpers/topFifrty'
 
 export const Chart = () => {
+  const { t } = useTranslation()
   const data = topFifty.slice(0, 10).map((player) => ({
     name: player.login,
     score: Number(player.score.replace(/\s/g, '')),
@@ -52,7 +54,7 @@ export const Chart = () => {
           }}
           cursor={{ fill: 'transparent' }}
         />
-        <Bar dataKey='score' name='Баллы' fill='#9fef00' radius={[4, 4, 0, 0]} />
+        <Bar dataKey='score' name={t('Баллы')} fill='#9fef00' radius={[4, 4, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   )

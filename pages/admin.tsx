@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useEffect, useState } from 'react'
 import { NextResponse } from 'next/server'
@@ -20,6 +21,7 @@ import { useSelector } from 'react-redux'
 import { selectUserRole } from '@/redux/user/selector'
 
 const Admin = () => {
+  const { t } = useTranslation()
   const [add, setAdd] = useState<boolean>(false)
   const [edit, setEdit] = useState<boolean>(false)
   const [page, setPage] = useState<string>('Инфо')
@@ -92,37 +94,37 @@ const Admin = () => {
             className={clsx({ [styles.active]: page === 'Инфо' })}
             onClick={() => setPage('Инфо')}
           >
-            Инфо
+            {t('Инфо')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'Cписок юзеров' })}
             onClick={() => setPage('Cписок юзеров')}
           >
-            Cписок юзеров
+            {t('Cписок юзеров')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'Новости' })}
             onClick={() => setPage('Новости')}
           >
-            Новости
+            {t('Новости')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'Категории' })}
             onClick={() => setPage('Категории')}
           >
-            Категории
+            {t('Категории')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'Задания' })}
             onClick={() => setPage('Задания')}
           >
-            Задания
+            {t('Задания')}
           </li>
           <li
             className={clsx({ [styles.active]: page === 'Архив' })}
             onClick={() => setPage('Архив')}
           >
-            Архив
+            {t('Архив')}
           </li>
         </ul>
         {showButtons && (
@@ -157,7 +159,7 @@ const Admin = () => {
       {page === 'Задания' && edit && <AddTask setEdit={setEdit} type='edit' />}
       {page === 'Инфо' && <AdminInfo />}
       {page === 'Cписок юзеров' && (
-        <Card title='Список юзеров'>
+        <Card title={t('Список юзеров')}>
           <UsersList />
         </Card>
       )}

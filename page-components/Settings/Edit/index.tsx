@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { useState } from 'react'
 import styles from './Edit.module.scss'
 import { Input } from '@/components'
@@ -5,6 +6,7 @@ import { Input } from '@/components'
 import Upload from '../../../public/icons/upload.svg'
 
 export const Edit = () => {
+  const { t } = useTranslation()
   const [name, setName] = useState<string>('')
   const [telegram, setTelegram] = useState<string>('')
   const [nickname, setNickname] = useState<string>('')
@@ -14,10 +16,10 @@ export const Edit = () => {
   return (
     <>
       <div className={styles.edit}>
-        <span>Изображение профиля</span>
+        <span>{t('Изображение профиля')}</span>
         <div>
           <Upload />
-          <span>Загрузите иконку</span>
+          <span>{t('Загрузите иконку')}</span>
         </div>
       </div>
       <div className={styles.inputs}>
@@ -34,8 +36,8 @@ export const Edit = () => {
               : 'default'
           }
           className={styles.name}
-          title='Полное имя'
-          placeholder='Пожалуйста, введите свое полное имя'
+          title={t('Полное имя')}
+          placeholder={t('Пожалуйста, введите свое полное имя')}
           type='text'
         />
         <Input
@@ -52,7 +54,7 @@ export const Edit = () => {
           }
           className={styles.telegram}
           title='Telegram:'
-          placeholder='Вставьте ссылку'
+          placeholder={t('Вставьте ссылку')}
           type='text'
         />
         <Input
@@ -68,8 +70,8 @@ export const Edit = () => {
               : 'default'
           }
           className={styles.nickname}
-          title='Никнейм'
-          placeholder='Пожалуйста, введите свой никнейм'
+          title={t('Никнейм')}
+          placeholder={t('Пожалуйста, введите свой никнейм')}
           type='text'
         />
         <Input
@@ -86,7 +88,7 @@ export const Edit = () => {
           }
           className={styles.github}
           title='GitHub:'
-          placeholder='Вставьте ссылку'
+          placeholder={t('Вставьте ссылку')}
           type='text'
         />
         <Input
@@ -94,8 +96,8 @@ export const Edit = () => {
           value={about}
           status='default'
           className={styles.about}
-          title='Обо мне'
-          placeholder='Напишите здесь свою биографию, например, ваши хобби, интересы и т.д.'
+          title={t('Обо мне')}
+          placeholder={t('Напишите здесь свою биографию, например, ваши хобби, интересы и т.д.')}
           type='textarea'
         />
       </div>

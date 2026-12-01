@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import {
   LineChart,
   Line,
@@ -8,6 +9,7 @@ import {
 } from 'recharts'
 
 export const Chart = () => {
+  const { t } = useTranslation()
   const data = [
     { name: 'Янв', uv: 1900 },
     { name: 'Фев', uv: 2300 },
@@ -28,7 +30,7 @@ export const Chart = () => {
       <LineChart
         width={500}
         height={300}
-        data={data}
+        data={data.map((point) => ({ ...point, name: t(point.name) }))}
         margin={{
           top: 5,
           right: 16,

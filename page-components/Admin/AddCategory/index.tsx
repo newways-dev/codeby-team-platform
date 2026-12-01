@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { useState } from 'react'
 import {
@@ -25,6 +26,7 @@ export const AddCategory = ({
   setEdit,
   type,
 }: AddCategoryProps) => {
+  const { t } = useTranslation()
   const [title, setTitle] = useState<string>('')
   const [desc, setDesc] = useState<string>('')
   const [image, setImage] = useState([])
@@ -70,7 +72,7 @@ export const AddCategory = ({
                 >
                   <UploadImage />
                 </button>
-                <span className={styles.uploadText}>Загрузите изображение</span>
+                <span className={styles.uploadText}>{t('Загрузите изображение')}</span>
               </div>
               &nbsp;
               {imageList.map((image, index) => (
@@ -107,8 +109,8 @@ export const AddCategory = ({
           status='default'
           value={title}
           type='text'
-          placeholder='Введите заголовок'
-          title='Заголовок'
+          placeholder={t('Введите заголовок')}
+          title={t('Заголовок')}
         />
         <Input
           className={styles.desc}
@@ -116,8 +118,8 @@ export const AddCategory = ({
           value={desc}
           status='default'
           type='textarea'
-          placeholder='Введите описание категории'
-          title='Описание'
+          placeholder={t('Введите описание категории')}
+          title={t('Описание')}
         />
       </div>
       <div className={styles.buttons}>
@@ -125,10 +127,10 @@ export const AddCategory = ({
           onClick={() => setAdd && setAdd(false)}
           className={styles.publish}
           variant='green'
-          text={type === 'edit' ? 'Сохранить изменения' : 'Добавить категорию'}
+          text={type === 'edit' ? t('Сохранить изменения') : t('Добавить категорию')}
         />
         <button onClick={handleCancel} className={styles.cancel}>
-          Отменить
+          {t('Отменить')}
         </button>
       </div>
     </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import Image from 'next/image'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
 import { TaskStatus } from '@/types/task'
@@ -28,6 +29,7 @@ export const TaskCard = ({
   status,
   check,
 }: TaskCardProps) => {
+  const { t } = useTranslation()
   const [showOptions, setShowOptions] = useState<boolean>(false)
 
   switch (type) {
@@ -38,10 +40,10 @@ export const TaskCard = ({
             <Image src={image} alt='' />
             {status && <Status status={status} />}
           </div>
-          <p className={styles.title}>{title}</p>
-          <p className={styles.desc}>{desc}</p>
+          <p className={styles.title}>{t(title)}</p>
+          <p className={styles.desc}>{t(desc)}</p>
           <div className={styles.bottom}>
-            <button>Подробнее</button>
+            <button>{t('Подробнее')}</button>
             <Check check={check ? check : false} />
           </div>
         </div>
@@ -63,17 +65,17 @@ export const TaskCard = ({
               />
             )}
           </div>
-          <p className={styles.title}>{title}</p>
-          <p className={styles.desc}>{desc}</p>
+          <p className={styles.title}>{t(title)}</p>
+          <p className={styles.desc}>{t(desc)}</p>
           <div className={styles.info}>
             {category && idNumber && (
               <>
                 <div>
-                  <p>Категория</p>
+                  <p>{t('Категория')}</p>
                   <p>ID</p>
                 </div>
                 <div>
-                  <span>{category}</span>
+                  <span>{t(category)}</span>
                   <span>{idNumber}</span>
                 </div>
               </>

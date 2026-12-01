@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { TaskStatus } from '@/types/task'
 import { DetailedHTMLProps, HTMLAttributes } from 'react'
@@ -9,23 +10,24 @@ export interface StatusProps
 }
 
 export const Status = ({ className, status }: StatusProps) => {
+  const { t } = useTranslation()
   switch (status) {
     case 'easy':
       return (
         <div className={clsx(className, styles.status, styles.easy)}>
-          <span>Лёгкий</span>
+          <span>{t('Лёгкий')}</span>
         </div>
       )
     case 'medium':
       return (
         <div className={clsx(className, styles.status, styles.medium)}>
-          <span>Средний</span>
+          <span>{t('Средний')}</span>
         </div>
       )
     case 'hard':
       return (
         <div className={clsx(className, styles.status, styles.hard)}>
-          <span>Сложный</span>
+          <span>{t('Сложный')}</span>
         </div>
       )
     default:

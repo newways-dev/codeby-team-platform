@@ -56,6 +56,10 @@
         align-items: center;
         gap: 26px;
 
+        @media screen and (max-width: 450px) {
+          gap: 16px;
+        }
+
         .notification {
           position: relative;
           .circle {

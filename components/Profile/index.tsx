@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import Image from 'next/image'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
@@ -11,6 +12,7 @@ export interface ProfileProps
   extends DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement> {}
 
 export const Profile = ({ className }: ProfileProps) => {
+  const { t } = useTranslation()
   const [open, setOpen] = useState<boolean>(false)
 
   return (
@@ -24,13 +26,13 @@ export const Profile = ({ className }: ProfileProps) => {
       {open && (
         <ul className={styles.dropdown}>
           <Link onClick={() => setOpen(false)} href='/profile'>
-            <li>Профиль</li>
+            <li>{t('Профиль')}</li>
           </Link>
           <Link onClick={() => setOpen(false)} href='/settings'>
-            <li>Редактировать профиль</li>
+            <li>{t('Редактировать профиль')}</li>
           </Link>
           <Link onClick={() => setOpen(false)} href='/'>
-            <li>Выйти</li>
+            <li>{t('Выйти')}</li>
           </Link>
         </ul>
       )}

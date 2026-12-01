@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import clsx from 'clsx'
 import { DetailedHTMLProps, HTMLAttributes, useState } from 'react'
 import { Tags } from '@/types/tags'
@@ -13,6 +14,7 @@ export interface TagProps
 }
 
 export const Tag = ({ className, type, active }: TagProps) => {
+  const { t } = useTranslation()
   const [show, setShow] = useState<boolean>(active)
 
   switch (type) {
@@ -22,7 +24,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.admin]: show }, styles.tag)}
         >
-          <p>Администрирование</p>
+          <p>{t('Администрирование')}</p>
         </div>
       )
     case Tags.Crypto:
@@ -31,7 +33,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.crypto]: show }, styles.tag)}
         >
-          <p>Криптография</p>
+          <p>{t('Криптография')}</p>
         </div>
       )
     case Tags.Forensics:
@@ -40,7 +42,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.forensics]: show }, styles.tag)}
         >
-          <p>Форензика</p>
+          <p>{t('Форензика')}</p>
         </div>
       )
     case Tags.Entertainment:
@@ -53,7 +55,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
             styles.tag
           )}
         >
-          <p>Развлечения</p>
+          <p>{t('Развлечения')}</p>
         </div>
       )
     case Tags.ReverseEngineering:
@@ -62,7 +64,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.reverse]: show }, styles.tag)}
         >
-          <p>Реверс-инжиниринг </p>
+          <p>{t('Реверс-инжиниринг')}{' '}</p>
         </div>
       )
     case Tags.Steganography:
@@ -71,7 +73,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.steno]: show }, styles.tag)}
         >
-          <p>Стеганография</p>
+          <p>{t('Стеганография')}</p>
         </div>
       )
     case Tags.Web:
@@ -80,7 +82,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.web]: show }, styles.tag)}
         >
-          <p>Веб</p>
+          <p>{t('Веб')}</p>
         </div>
       )
     case Tags.PWN:
@@ -98,7 +100,7 @@ export const Tag = ({ className, type, active }: TagProps) => {
           onClick={() => setShow(!show)}
           className={clsx(className, { [styles.quest]: show }, styles.tag)}
         >
-          <p>Квест</p>
+          <p>{t('Квест')}</p>
         </div>
       )
 

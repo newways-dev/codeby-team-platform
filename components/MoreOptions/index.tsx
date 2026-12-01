@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next'
 import { setOpenUpload } from '@/redux/modal/slice'
 import clsx from 'clsx'
 import {
@@ -20,12 +21,13 @@ export const MoreOptions = ({
   tasks,
   setOpen,
 }: MoreOptionsProps) => {
+  const { t } = useTranslation()
   const dispatch = useDispatch()
 
   return (
     <>
       <div className={clsx(styles.moreOptions, className)}>
-        <span onClick={() => setOpen(false)}>Скрыть</span>
+        <span onClick={() => setOpen(false)}>{t('Скрыть')}</span>
         {tasks && (
           <span
             onClick={() => {
@@ -33,11 +35,11 @@ export const MoreOptions = ({
               setOpen(false)
             }}
           >
-            Добавить части задания
+            {t('Добавить части задания')}
           </span>
         )}
-        <span onClick={() => setOpen(false)}>Редактировать</span>
-        <span onClick={() => setOpen(false)}>Удалить</span>
+        <span onClick={() => setOpen(false)}>{t('Редактировать')}</span>
+        <span onClick={() => setOpen(false)}>{t('Удалить')}</span>
       </div>
     </>
   )
