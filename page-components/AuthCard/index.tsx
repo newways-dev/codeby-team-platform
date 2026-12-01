@@ -96,7 +96,7 @@ export const AuthCard = ({ type }: AuthCardProps) => {
                 ? 'true'
                 : 'default'
             }
-            type='text'
+            type='password'
             title='Пароль'
             placeholder='Введите ваш пароль'
           />
@@ -136,7 +136,7 @@ export const AuthCard = ({ type }: AuthCardProps) => {
                 ? 'true'
                 : 'default'
             }
-            type='text'
+            type='password'
             title='Пароль'
             placeholder='Введите ваш пароль'
           />
@@ -179,7 +179,7 @@ export const AuthCard = ({ type }: AuthCardProps) => {
                 ? 'true'
                 : 'default'
             }
-            type='text'
+            type='password'
             title='Пароль'
             placeholder='Введите полученный пароль'
           />

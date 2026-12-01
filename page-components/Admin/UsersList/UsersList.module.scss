@@ -2,10 +2,11 @@
   width: 100%;
 
   .top {
-    padding: 11px 5px;
+    padding: 11px 10px;
     width: 100%;
     display: grid;
-    grid-template-columns: auto auto auto auto auto;
+    grid-template-columns: 48px repeat(4, minmax(0, 1fr)) 30px;
+    gap: 4px;
     font-weight: 500;
     font-size: 14px;
   }
@@ -16,7 +17,7 @@
       height: 40px;
       display: grid;
       align-items: center;
-      grid-template-columns: auto auto auto auto auto 30px;
+      grid-template-columns: 48px repeat(4, minmax(0, 1fr)) 30px;
 
       gap: 4px;
 

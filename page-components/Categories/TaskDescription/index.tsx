@@ -44,7 +44,7 @@ export const TaskDescription = ({
           Награда за выполнение: <span>500 баллов</span>
         </p>
         <p>
-          IP: <span>62.173.140.174:10003</span>
+          IP: <span>203.0.113.10:10003</span>
         </p>
       </div>
     </div>

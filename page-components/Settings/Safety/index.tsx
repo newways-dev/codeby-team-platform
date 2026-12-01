@@ -27,7 +27,7 @@ export const Safety = () => {
               : 'default'
           }
           desc='*Ваш email является логином для входа.'
-          placeholder='mark@simmmple.com'
+          placeholder='mark@example.com'
           type='email'
           title='Email'
           className={styles.email}

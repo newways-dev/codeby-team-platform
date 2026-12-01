@@ -53,11 +53,7 @@ export const AddTask = ({ className, setAdd, setEdit, type }: AddTaskProps) => {
     }
   }
 
-  const onChangeImage = (
-    imageList: ImageListType,
-    addUpdateIndex: number[] | undefined
-  ) => {
-    console.log(imageList, addUpdateIndex)
+  const onChangeImage = (imageList: ImageListType) => {
     setImage(imageList as never[])
   }
 

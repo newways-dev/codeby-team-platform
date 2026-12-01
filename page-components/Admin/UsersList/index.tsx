@@ -24,6 +24,7 @@ export const UsersList = () => {
       <div className={styles.top}>
         <span>№</span>
         <span>Логин</span>
+        <span>Роль</span>
         <span>Баллы</span>
         <span>Решено заданий</span>
       </div>

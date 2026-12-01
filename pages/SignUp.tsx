@@ -4,7 +4,7 @@ import styles from '../styles/SignUp.module.scss'
 const SignUp = () => {
   return (
     <div className={styles.signUp}>
-      <AuthCard type='login' />
+      <AuthCard type='register' />
     </div>
   )
 }

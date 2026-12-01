@@ -82,7 +82,7 @@ export const AddIntoTeam = () => {
                 key={index}
                 className={styles.card}
                 nickname={user.nickname}
-                email='ashfaksayem@gmail.com'
+                email='participant@example.com'
                 showRole={false}
               />
             ))}

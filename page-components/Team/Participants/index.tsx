@@ -7,31 +7,31 @@ export const Participants = () => {
       <ParticipantCard
         showRole
         nickname='Nickname'
-        email='ashfaksayem@gmail.com'
+        email='participant1@example.com'
         role='Создатель'
       />
       <ParticipantCard
         showRole
         nickname='Nickname'
-        email='ashfaksayem@gmail.com'
+        email='participant2@example.com'
         role='Участник'
       />
       <ParticipantCard
         showRole
         nickname='Nickname'
-        email='ashfaksayem@gmail.com'
+        email='participant3@example.com'
         role='Участник'
       />
       <ParticipantCard
         showRole
         nickname='Nickname'
-        email='ashfaksayem@gmail.com'
+        email='participant4@example.com'
         role='Участник'
       />
       <ParticipantCard
         showRole
         nickname='Nickname'
-        email='ashfaksayem@gmail.com'
+        email='participant5@example.com'
         role='Участник'
       />
     </div>

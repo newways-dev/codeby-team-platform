@@ -39,11 +39,7 @@ export const AddCategory = ({
     }
   }
 
-  const onChangeImage = (
-    imageList: ImageListType,
-    addUpdateIndex: number[] | undefined
-  ) => {
-    console.log(imageList, addUpdateIndex)
+  const onChangeImage = (imageList: ImageListType) => {
     setImage(imageList as never[])
   }
 

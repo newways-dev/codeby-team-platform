@@ -1,6 +1,6 @@
 # Codeby Team Platform
 
-![Next.js](https://img.shields.io/badge/Next.js-13-black?style=for-the-badge&logo=next.js)
+![Next.js](https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js)
 ![TypeScript](https://img.shields.io/badge/TypeScript-4.9-blue?style=for-the-badge&logo=typescript)
 ![Redux Toolkit](https://img.shields.io/badge/Redux%20Toolkit-1.9-764ABC?style=for-the-badge&logo=redux)
 ![Status](https://img.shields.io/badge/status-freelance%20snapshot-lightgrey?style=for-the-badge)
@@ -54,15 +54,13 @@ Role determines what's reachable: the admin panel route redirects non-admin user
 
 | Layer | Technology | Role in this project |
 |---|---|---|
-| Framework | Next.js 13 (Pages Router) | Routing, SSR-capable page shells |
+| Framework | Next.js 15 (Pages Router) | Routing, SSR-capable page shells |
 | Language | TypeScript (`strict`) | Type safety across components, state and mock data |
 | State | Redux Toolkit + React Redux | Cross-cutting UI state: role, modals, mobile nav |
 | Styling | Sass / CSS Modules | Per-component scoped styles |
 | Charts | Recharts | Points/progress charts on the dashboard and profile |
 | Animation | Framer Motion | Transitions (modals, menus) |
 | Icons | SVGR (`@svgr/webpack`) | SVGs imported as React components |
-
-`next-auth` and `axios` are listed in `package.json` but not used anywhere in the code — they were added ahead of an auth/API integration that was never part of this brief.
 
 ---
 

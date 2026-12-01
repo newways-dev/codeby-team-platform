@@ -14,13 +14,13 @@ export const Info = () => {
           <span>Полное имя:</span> Mark Johnson
         </p>
         <p>
-          <span>GitHub:</span> (44) 123 1234 123
+          <span>GitHub:</span> github.com/example
         </p>
         <p>
-          <span>Telegram:</span> @simmmple
+          <span>Telegram:</span> @example_user
         </p>
         <p>
-          <span>Email:</span> mark@simmmple,com
+          <span>Email:</span> mark@example.com
         </p>
       </div>
     </div>
